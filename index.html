@@ -48,6 +48,7 @@
             background-color: #faf7f2;
             color: #1f2937;
             -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden; /* Cegah overflow horizontal di mobile */
         }
         .font-display {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -83,6 +84,12 @@
             0% { background-position: 200% 0; }
             100% { background-position: -200% 0; }
         }
+        /* Mobile overflow fixes */
+        .max-w-full-break {
+            max-width: 100%;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col pb-20 md:pb-8">
@@ -115,8 +122,8 @@
                     <i data-lucide="croissant" class="w-7 h-7 text-amber-100"></i>
                 </div>
                 <div>
-                    <h1 class="font-display font-extrabold text-xl tracking-tight leading-none">CatatKue</h1>
-                    <p class="text-xs text-amber-100 mt-1 font-medium">Pembukuan Modal & Titip Jual Gorengan</p>
+                    <h1 class="font-display font-extrabold text-xl tracking-tight leading-none max-w-full-break">CatatKue</h1>
+                    <p class="text-xs text-amber-100 mt-1 font-medium max-w-full-break">Pembukuan Modal & Titip Jual Gorengan</p>
                 </div>
             </div>
             <div class="flex items-center gap-2">
@@ -163,17 +170,17 @@
             <!-- Filter Periode Dashboard -->
             <div class="glass-card rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h2 class="font-display font-bold text-lg text-gray-800">Ringkasan Usaha</h2>
-                    <p class="text-xs text-gray-500">Pantau modal belanja, omzet laku, dan sisa titipan warung</p>
+                    <h2 class="font-display font-bold text-lg text-gray-800 max-w-full-break">Ringkasan Usaha</h2>
+                    <p class="text-xs text-gray-500 max-w-full-break">Pantau modal belanja, omzet laku, dan sisa titipan warung</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <select id="dash-filter-type" onchange="toggleDashFilterInput()" class="bg-amber-50 border border-amber-200 text-gray-800 text-sm rounded-xl px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <select id="dash-filter-type" onchange="toggleDashFilterInput()" class="bg-amber-50 border border-amber-200 text-gray-800 text-sm rounded-xl px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500 max-w-full md:max-w-48">
                         <option value="today">Hari Ini</option>
                         <option value="month" selected>Bulan Ini</option>
                         <option value="custom_date">Pilih Tanggal</option>
                         <option value="all">Semua Waktu</option>
                     </select>
-                    <input type="date" id="dash-custom-date" onchange="renderDashboard()" class="hidden bg-white border border-amber-200 text-gray-800 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <input type="date" id="dash-custom-date" onchange="renderDashboard()" class="hidden bg-white border border-amber-200 text-gray-800 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500 max-w-full">
                 </div>
             </div>
 
@@ -182,49 +189,49 @@
                 <!-- Total Modal -->
                 <div class="bg-white rounded-2xl p-5 shadow-xs border border-orange-100 relative overflow-hidden">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-2.5 py-1 rounded-lg">Modal Bahan Baku</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-2.5 py-1 rounded-lg max-w-full-break">Modal Bahan Baku</span>
                         <div class="p-2 bg-orange-100 text-orange-600 rounded-xl">
                             <i data-lucide="wallet" class="w-5 h-5"></i>
                         </div>
                     </div>
-                    <p id="kpi-modal" class="font-display font-extrabold text-2xl text-gray-900">Rp 0</p>
-                    <p id="kpi-modal-sub" class="text-xs text-gray-500 mt-1">0 transaksi belanja</p>
+                    <p id="kpi-modal" class="font-display font-extrabold text-2xl text-gray-900 max-w-full-break">Rp 0</p>
+                    <p id="kpi-modal-sub" class="text-xs text-gray-500 mt-1 max-w-full-break">0 transaksi belanja</p>
                 </div>
 
                 <!-- Total Omzet -->
                 <div class="bg-white rounded-2xl p-5 shadow-xs border border-amber-100 relative overflow-hidden">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-1 rounded-lg">Omzet Laku</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-1 rounded-lg max-w-full-break">Omzet Laku</span>
                         <div class="p-2 bg-amber-100 text-amber-600 rounded-xl">
                             <i data-lucide="coins" class="w-5 h-5"></i>
                         </div>
                     </div>
-                    <p id="kpi-omzet" class="font-display font-extrabold text-2xl text-gray-900">Rp 0</p>
-                    <p id="kpi-omzet-sub" class="text-xs text-gray-500 mt-1">Dari kue/gorengan terjual</p>
+                    <p id="kpi-omzet" class="font-display font-extrabold text-2xl text-gray-900 max-w-full-break">Rp 0</p>
+                    <p id="kpi-omzet-sub" class="text-xs text-gray-500 mt-1 max-w-full-break">Dari kue/gorengan terjual</p>
                 </div>
 
                 <!-- Keuntungan Bersih -->
                 <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-5 shadow-md relative overflow-hidden">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-lg">Keuntungan Bersih</span>
+                        <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-lg max-w-full-break">Keuntungan Bersih</span>
                         <div class="p-2 bg-white/20 rounded-xl">
                             <i data-lucide="trending-up" class="w-5 h-5"></i>
                         </div>
                     </div>
-                    <p id="kpi-profit" class="font-display font-extrabold text-2xl">Rp 0</p>
-                    <p id="kpi-profit-sub" class="text-xs text-emerald-100 mt-1">Omzet dikurangi Modal</p>
+                    <p id="kpi-profit" class="font-display font-extrabold text-2xl max-w-full-break">Rp 0</p>
+                    <p id="kpi-profit-sub" class="text-xs text-emerald-100 mt-1 max-w-full-break">Omzet dikurangi Modal</p>
                 </div>
 
                 <!-- Tagihan Belum Lunas -->
                 <div class="bg-white rounded-2xl p-5 shadow-xs border border-rose-100 relative overflow-hidden">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">Belum Disetor</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg max-w-full-break">Belum Disetor</span>
                         <div class="p-2 bg-rose-100 text-rose-600 rounded-xl">
                             <i data-lucide="clock" class="w-5 h-5"></i>
                         </div>
                     </div>
-                    <p id="kpi-piutang" class="font-display font-extrabold text-2xl text-rose-600">Rp 0</p>
-                    <p id="kpi-piutang-sub" class="text-xs text-gray-500 mt-1">0 titipan belum lunas</p>
+                    <p id="kpi-piutang" class="font-display font-extrabold text-2xl text-rose-600 max-w-full-break">Rp 0</p>
+                    <p id="kpi-piutang-sub" class="text-xs text-gray-500 mt-1 max-w-full-break">0 titipan belum lunas</p>
                 </div>
             </div>
 
@@ -233,29 +240,29 @@
                 <!-- Perbandingan Titip vs Laku vs Sisa -->
                 <div class="bg-white rounded-2xl p-5 shadow-xs border border-amber-100 flex flex-col justify-between">
                     <div>
-                        <h3 class="font-display font-bold text-base text-gray-800 flex items-center gap-2 mb-4">
+                        <h3 class="font-display font-bold text-base text-gray-800 flex items-center gap-2 mb-4 max-w-full-break">
                             <i data-lucide="pie-chart" class="w-5 h-5 text-amber-600"></i> Performa Penjualan Pcs
                         </h3>
                         <div class="grid grid-cols-3 gap-2 text-center mb-5">
                             <div class="bg-amber-50 p-3 rounded-xl border border-amber-100">
-                                <p class="text-xs text-gray-500 font-medium">Dititipkan</p>
+                                <p class="text-xs text-gray-500 font-medium max-w-full-break">Dititipkan</p>
                                 <p id="stat-titip" class="font-display font-extrabold text-xl text-amber-700 mt-0.5">0</p>
-                                <p class="text-[11px] text-amber-600">pcs</p>
+                                <p class="text-[11px] text-amber-600 max-w-full-break">pcs</p>
                             </div>
                             <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-100">
-                                <p class="text-xs text-gray-500 font-medium">Laku Terjual</p>
+                                <p class="text-xs text-gray-500 font-medium max-w-full-break">Laku Terjual</p>
                                 <p id="stat-laku" class="font-display font-extrabold text-xl text-emerald-700 mt-0.5">0</p>
-                                <p class="text-[11px] text-emerald-600">pcs</p>
+                                <p class="text-[11px] text-emerald-600 max-w-full-break">pcs</p>
                             </div>
                             <div class="bg-rose-50 p-3 rounded-xl border border-rose-100">
-                                <p class="text-xs text-gray-500 font-medium">Sisa / Retur</p>
+                                <p class="text-xs text-gray-500 font-medium max-w-full-break">Sisa / Retur</p>
                                 <p id="stat-sisa" class="font-display font-extrabold text-xl text-rose-700 mt-0.5">0</p>
-                                <p class="text-[11px] text-rose-600">pcs</p>
+                                <p class="text-[11px] text-rose-600 max-w-full-break">pcs</p>
                             </div>
                         </div>
                         <!-- Progress Bar Persentase Laku -->
                         <div class="space-y-1.5">
-                            <div class="flex justify-between text-xs font-semibold">
+                            <div class="flex justify-between text-xs font-semibold max-w-full-break">
                                 <span class="text-gray-600">Tingkat Kelarisan (Sell-Through)</span>
                                 <span id="stat-persen" class="text-emerald-600">0%</span>
                             </div>
@@ -265,11 +272,11 @@
                         </div>
                     </div>
 
-                    <div class="mt-6 pt-4 border-t border-gray-100 flex gap-2">
-                        <button onclick="switchTab('konsinyasi')" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs">
+                    <div class="mt-6 pt-4 border-t border-gray-100 flex gap-2 flex-col sm:flex-row">
+                        <button onclick="switchTab('konsinyasi')" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs text-center">
                             <i data-lucide="plus-circle" class="w-4 h-4"></i> Catat Titipan
                         </button>
-                        <button onclick="switchTab('modal')" class="flex-1 bg-orange-100 hover:bg-orange-200 text-orange-800 text-xs font-semibold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5">
+                        <button onclick="switchTab('modal')" class="flex-1 bg-orange-100 hover:bg-orange-200 text-orange-800 text-xs font-semibold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 text-center">
                             <i data-lucide="shopping-cart" class="w-4 h-4"></i> Catat Modal
                         </button>
                     </div>
@@ -278,7 +285,7 @@
                 <!-- Ringkasan Tagihan Aktif (Belum Lunas) -->
                 <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-xs border border-amber-100">
                     <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-display font-bold text-base text-gray-800 flex items-center gap-2">
+                        <h3 class="font-display font-bold text-base text-gray-800 flex items-center gap-2 max-w-full-break">
                             <i data-lucide="bell-ring" class="w-5 h-5 text-orange-500"></i> Perlu Rekonsiliasi / Belum Lunas
                         </h3>
                         <button onclick="switchTab('konsinyasi')" class="text-xs font-semibold text-amber-600 hover:text-amber-700">Lihat Semua &rarr;</button>
@@ -297,8 +304,8 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- Form Input Penitipan Baru -->
                 <div class="lg:col-span-5">
-                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-amber-200 sticky top-28">
-                        <h2 class="font-display font-bold text-lg text-gray-800 flex items-center gap-2 mb-4">
+                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-amber-200 md:sticky top-28">
+                        <h2 class="font-display font-bold text-lg text-gray-800 flex items-center gap-2 mb-4 max-w-full-break">
                             <div class="p-2 bg-amber-100 text-amber-700 rounded-xl">
                                 <i data-lucide="store" class="w-5 h-5"></i>
                             </div>
@@ -306,57 +313,57 @@
                         </h2>
                         <form id="form-konsinyasi" onsubmit="handleAddKonsinyasi(event)" class="space-y-4">
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Warung / Kantin / Mitra *</label>
-                                <input type="text" id="kons-warung" required list="warung-suggestions" placeholder="Contoh: Warung Kopi Bu Siti" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none">
+                                <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Nama Warung / Kantin / Mitra *</label>
+                                <input type="text" id="kons-warung" required list="warung-suggestions" placeholder="Contoh: Warung Kopi Bu Siti" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none max-w-full-break">
                                 <datalist id="warung-suggestions"></datalist>
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Tanggal Titip *</label>
-                                    <input type="date" id="kons-tanggal" required class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none">
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Tanggal Titip *</label>
+                                    <input type="date" id="kons-tanggal" required class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none max-w-full-break">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Status Awal</label>
-                                    <select id="kons-status" class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none">
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Status Awal</label>
+                                    <select id="kons-status" class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none max-w-full-break">
                                         <option value="Belum Lunas">Belum Lunas (Titip)</option>
                                         <option value="Lunas">Langsung Lunas</option>
                                     </select>
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 mb-1">Pilih Produk Gorengan / Kue *</label>
-                                <select id="kons-produk" required onchange="updateKonsinyasiPreview()" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none">
+                                <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Pilih Produk Gorengan / Kue *</label>
+                                <select id="kons-produk" required onchange="updateKonsinyasiPreview()" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none max-w-full-break">
                                     <!-- Diisi oleh JS -->
                                 </select>
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Jumlah Titip (pcs) *</label>
-                                    <input type="number" id="kons-titip" required min="1" value="20" oninput="updateKonsinyasiPreview()" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none">
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Jumlah Titip (pcs) *</label>
+                                    <input type="number" id="kons-titip" required min="1" value="20" oninput="updateKonsinyasiPreview()" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none max-w-full-break">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Sisa / Retur (pcs)</label>
-                                    <input type="number" id="kons-sisa" min="0" value="0" oninput="updateKonsinyasiPreview()" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none">
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Sisa / Retur (pcs)</label>
+                                    <input type="number" id="kons-sisa" min="0" value="0" oninput="updateKonsinyasiPreview()" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none max-w-full-break">
                                 </div>
                             </div>
 
                             <!-- Kotak Estimasi Otomatis -->
-                            <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 space-y-1.5 text-xs">
-                                <div class="flex justify-between text-gray-600">
-                                    <span>Harga Setor Satuan:</span>
-                                    <span id="prev-harga" class="font-semibold text-gray-800">Rp 0</span>
+                            <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 space-y-1.5 text-xs max-w-full-break">
+                                <div class="flex justify-between text-gray-600 max-w-full-break">
+                                    <span class="max-w-full-break truncate">Harga Setor Satuan:</span>
+                                    <span id="prev-harga" class="font-semibold text-gray-800 max-w-full-break truncate">Rp 0</span>
                                 </div>
-                                <div class="flex justify-between text-gray-600">
-                                    <span>Estimasi Laku:</span>
-                                    <span id="prev-laku" class="font-bold text-emerald-700">0 pcs</span>
+                                <div class="flex justify-between text-gray-600 max-w-full-break">
+                                    <span class="max-w-full-break truncate">Estimasi Laku:</span>
+                                    <span id="prev-laku" class="font-bold text-emerald-700 max-w-full-break truncate">0 pcs</span>
                                 </div>
-                                <div class="flex justify-between text-sm font-bold text-amber-900 pt-1.5 border-t border-amber-200/80">
-                                    <span>Total Tagihan Warung:</span>
-                                    <span id="prev-tagihan">Rp 0</span>
+                                <div class="flex justify-between text-sm font-bold text-amber-900 pt-1.5 border-t border-amber-200/80 max-w-full-break">
+                                    <span class="max-w-full-break truncate">Total Tagihan Warung:</span>
+                                    <span id="prev-tagihan" class="max-w-full-break truncate">Rp 0</span>
                                 </div>
                             </div>
 
-                            <button type="submit" class="w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                            <button type="submit" class="w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-center">
                                 <i data-lucide="save" class="w-4 h-4"></i> Simpan Catatan Titip
                             </button>
                         </form>
@@ -367,10 +374,10 @@
                 <div class="lg:col-span-7 space-y-4">
                     <div class="bg-white rounded-2xl p-4 shadow-xs border border-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h3 class="font-display font-bold text-base text-gray-800">Daftar Penitipan & Setoran</h3>
-                            <p class="text-xs text-gray-500">Klik tombol <b>"Setor / Update Sisa"</b> saat mengambil wadah sore hari</p>
+                            <h3 class="font-display font-bold text-base text-gray-800 max-w-full-break">Daftar Penitipan & Setoran</h3>
+                            <p class="text-xs text-gray-500 max-w-full-break">Klik tombol <b>"Setor / Update Sisa"</b> saat mengambil wadah sore hari</p>
                         </div>
-                        <select id="filter-kons-status" onchange="renderKonsinyasiList()" class="bg-gray-50 border border-gray-200 text-xs font-semibold rounded-xl px-3 py-2 outline-none focus:border-amber-500">
+                        <select id="filter-kons-status" onchange="renderKonsinyasiList()" class="bg-gray-50 border border-gray-200 text-xs font-semibold rounded-xl px-3 py-2 outline-none focus:border-amber-500 max-w-full md:max-w-48">
                             <option value="ALL">Semua Status</option>
                             <option value="Belum Lunas">Belum Lunas</option>
                             <option value="Lunas">Sudah Lunas</option>
@@ -388,7 +395,7 @@
         <div id="rekon-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
             <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-amber-200">
                 <div class="flex items-center justify-between mb-4">
-                    <h3 class="font-display font-bold text-lg text-gray-900 flex items-center gap-2">
+                    <h3 class="font-display font-bold text-lg text-gray-900 flex items-center gap-2 max-w-full-break">
                         <i data-lucide="calculator" class="w-5 h-5 text-amber-600"></i> Setoran & Hitung Sisa
                     </h3>
                     <button onclick="closeRekonModal()" class="text-gray-400 hover:text-gray-600 p-1">
@@ -398,35 +405,35 @@
                 <form id="form-rekon" onsubmit="handleSaveRekon(event)" class="space-y-4">
                     <input type="hidden" id="rekon-id">
                     <div class="bg-amber-50 p-3.5 rounded-xl border border-amber-100 text-sm">
-                        <p id="rekon-warung-title" class="font-bold text-gray-900">Warung</p>
-                        <p id="rekon-produk-info" class="text-xs text-gray-600 mt-0.5">Produk - Titip 0 pcs</p>
+                        <p id="rekon-warung-title" class="font-bold text-gray-900 max-w-full-break">Warung</p>
+                        <p id="rekon-produk-info" class="text-xs text-gray-600 mt-0.5 max-w-full-break">Produk - Titip 0 pcs</p>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 mb-1">Jumlah Titip Awal</label>
-                            <input type="number" id="rekon-titip" readonly class="w-full rounded-xl border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-sm font-bold text-gray-600">
+                            <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Jumlah Titip Awal</label>
+                            <input type="number" id="rekon-titip" readonly class="w-full rounded-xl border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-sm font-bold text-gray-600 max-w-full-break">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 mb-1">Jumlah Sisa / Retur *</label>
-                            <input type="number" id="rekon-sisa" required min="0" oninput="calculateRekonModal()" class="w-full rounded-xl border-2 border-amber-400 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:outline-none">
+                            <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Jumlah Sisa / Retur *</label>
+                            <input type="number" id="rekon-sisa" required min="0" oninput="calculateRekonModal()" class="w-full rounded-xl border-2 border-amber-400 px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:outline-none max-w-full-break">
                         </div>
                     </div>
 
                     <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-2">
-                        <div class="flex justify-between text-xs text-emerald-800">
-                            <span>Jumlah Laku Terjual:</span>
-                            <span id="rekon-laku-display" class="font-bold text-sm">0 pcs</span>
+                        <div class="flex justify-between text-xs text-emerald-800 max-w-full-break">
+                            <span class="max-w-full-break truncate">Jumlah Laku Terjual:</span>
+                            <span id="rekon-laku-display" class="font-bold text-sm max-w-full-break truncate">0 pcs</span>
                         </div>
-                        <div class="flex justify-between text-sm font-extrabold text-emerald-900 pt-2 border-t border-emerald-200">
-                            <span>Uang Diterima (Tagihan):</span>
-                            <span id="rekon-total-display">Rp 0</span>
+                        <div class="flex justify-between text-sm font-extrabold text-emerald-900 pt-2 border-t border-emerald-200 max-w-full-break">
+                            <span class="max-w-full-break truncate">Uang Diterima (Tagihan):</span>
+                            <span id="rekon-total-display" class="max-w-full-break truncate">Rp 0</span>
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-700 mb-1">Status Pembayaran Warung</label>
-                        <select id="rekon-status" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm font-semibold bg-white focus:border-amber-500 outline-none">
+                        <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Status Pembayaran Warung</label>
+                        <select id="rekon-status" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm font-semibold bg-white focus:border-amber-500 outline-none max-w-full-break">
                             <option value="Lunas">Lunas (Uang Sudah Diterima)</option>
                             <option value="Belum Lunas">Belum Lunas (Hutang / Besok)</option>
                         </select>
@@ -447,8 +454,8 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- Form Tambah Modal -->
                 <div class="lg:col-span-5">
-                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-orange-200 sticky top-28">
-                        <h2 class="font-display font-bold text-lg text-gray-800 flex items-center gap-2 mb-4">
+                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-orange-200 md:sticky top-28">
+                        <h2 class="font-display font-bold text-lg text-gray-800 flex items-center gap-2 mb-4 max-w-full-break">
                             <div class="p-2 bg-orange-100 text-orange-700 rounded-xl">
                                 <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                             </div>
@@ -456,13 +463,13 @@
                         </h2>
                         <form id="form-modal" onsubmit="handleAddModal(event)" class="space-y-4">
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Bahan / Pengeluaran *</label>
-                                <input type="text" id="modal-nama" required placeholder="Contoh: Minyak Goreng 2L & Tepung Terigu" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+                                <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Nama Bahan / Pengeluaran *</label>
+                                <input type="text" id="modal-nama" required placeholder="Contoh: Minyak Goreng 2L & Tepung Terigu" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none max-w-full-break">
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Kategori *</label>
-                                    <select id="modal-kategori" class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm bg-white focus:border-orange-500 outline-none">
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Kategori *</label>
+                                    <select id="modal-kategori" class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm bg-white focus:border-orange-500 outline-none max-w-full-break">
                                         <option value="Bahan Utama">Bahan Utama (Tepung, Tahu, dll)</option>
                                         <option value="Minyak & Bumbu">Minyak Goreng & Bumbu</option>
                                         <option value="Gas & Listrik">Gas LPG & Listrik</option>
@@ -471,22 +478,22 @@
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Tanggal Beli *</label>
-                                    <input type="date" id="modal-tanggal" required class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-orange-500 outline-none">
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Tanggal Beli *</label>
+                                    <input type="date" id="modal-tanggal" required class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-orange-500 outline-none max-w-full-break">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 mb-1">Nominal Pengeluaran (Rp) *</label>
+                                <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Nominal Pengeluaran (Rp) *</label>
                                 <div class="relative">
-                                    <span class="absolute left-3.5 top-2.5 text-sm font-bold text-gray-500">Rp</span>
-                                    <input type="number" id="modal-nominal" required min="100" step="100" placeholder="50000" class="w-full rounded-xl border border-gray-300 pl-10 pr-3.5 py-2.5 text-sm font-semibold focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none">
+                                    <span class="absolute left-3.5 top-2.5 text-sm font-bold text-gray-500 max-w-full-break">Rp</span>
+                                    <input type="number" id="modal-nominal" required min="100" step="100" placeholder="50000" class="w-full rounded-xl border border-gray-300 pl-10 pr-3.5 py-2.5 text-sm font-semibold focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none max-w-full-break">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 mb-1">Catatan Tambahan (Opsional)</label>
-                                <input type="text" id="modal-catatan" placeholder="Misal: Beli di Pasar Pagi" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-orange-500 outline-none">
+                                <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Catatan Tambahan (Opsional)</label>
+                                <input type="text" id="modal-catatan" placeholder="Misal: Beli di Pasar Pagi" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-orange-500 outline-none max-w-full-break">
                             </div>
-                            <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                            <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-center">
                                 <i data-lucide="plus-circle" class="w-4 h-4"></i> Simpan Pengeluaran Modal
                             </button>
                         </form>
@@ -497,10 +504,10 @@
                 <div class="lg:col-span-7 space-y-4">
                     <div class="bg-white rounded-2xl p-4 shadow-xs border border-orange-100 flex items-center justify-between">
                         <div>
-                            <h3 class="font-display font-bold text-base text-gray-800">Riwayat Belanja Modal</h3>
-                            <p class="text-xs text-gray-500">Total pengeluaran tercatat: <span id="total-modal-badge" class="font-bold text-orange-600">Rp 0</span></p>
+                            <h3 class="font-display font-bold text-base text-gray-800 max-w-full-break">Riwayat Belanja Modal</h3>
+                            <p class="text-xs text-gray-500 max-w-full-break">Total pengeluaran tercatat: <span id="total-modal-badge" class="font-bold text-orange-600 max-w-full-break">Rp 0</span></p>
                         </div>
-                        <select id="filter-modal-kat" onchange="renderModalList()" class="bg-gray-50 border border-gray-200 text-xs font-semibold rounded-xl px-3 py-2 outline-none">
+                        <select id="filter-modal-kat" onchange="renderModalList()" class="bg-gray-50 border border-gray-200 text-xs font-semibold rounded-xl px-3 py-2 outline-none max-w-full md:max-w-64">
                             <option value="ALL">Semua Kategori</option>
                             <option value="Bahan Utama">Bahan Utama</option>
                             <option value="Minyak & Bumbu">Minyak & Bumbu</option>
@@ -524,9 +531,9 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- Form Tambah / Edit Produk -->
                 <div class="lg:col-span-5">
-                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-amber-200 sticky top-28">
+                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-amber-200 md:sticky top-28">
                         <div class="flex items-center justify-between mb-4">
-                            <h2 id="produk-form-title" class="font-display font-bold text-lg text-gray-800 flex items-center gap-2">
+                            <h2 id="produk-form-title" class="font-display font-bold text-lg text-gray-800 flex items-center gap-2 max-w-full-break">
                                 <div class="p-2 bg-amber-100 text-amber-700 rounded-xl">
                                     <i data-lucide="cookie" class="w-5 h-5"></i>
                                 </div>
@@ -538,33 +545,33 @@
                         <form id="form-produk" onsubmit="handleSaveProduk(event)" class="space-y-4">
                             <input type="hidden" id="produk-id">
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Gorengan / Kue *</label>
-                                <input type="text" id="produk-nama" required placeholder="Contoh: Risoles Mayo / Bakwan Sayur" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none">
+                                <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Nama Gorengan / Kue *</label>
+                                <input type="text" id="produk-nama" required placeholder="Contoh: Risoles Mayo / Bakwan Sayur" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none max-w-full-break">
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Estimasi Modal / pcs *</label>
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Estimasi Modal / pcs *</label>
                                     <div class="relative">
-                                        <span class="absolute left-3 top-2.5 text-xs font-bold text-gray-500">Rp</span>
-                                        <input type="number" id="produk-modal" required min="0" step="50" placeholder="1200" oninput="updateProdukMarginPreview()" class="w-full rounded-xl border border-gray-300 pl-8 pr-3 py-2.5 text-sm focus:border-amber-500 outline-none">
+                                        <span class="absolute left-3 top-2.5 text-xs font-bold text-gray-500 max-w-full-break">Rp</span>
+                                        <input type="number" id="produk-modal" required min="0" step="50" placeholder="1200" oninput="updateProdukMarginPreview()" class="w-full rounded-xl border border-gray-300 pl-8 pr-3 py-2.5 text-sm focus:border-amber-500 outline-none max-w-full-break">
                                     </div>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Harga Setor Warung *</label>
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Harga Setor Warung *</label>
                                     <div class="relative">
-                                        <span class="absolute left-3 top-2.5 text-xs font-bold text-gray-500">Rp</span>
-                                        <input type="number" id="produk-jual" required min="100" step="50" placeholder="2000" oninput="updateProdukMarginPreview()" class="w-full rounded-xl border border-gray-300 pl-8 pr-3 py-2.5 text-sm focus:border-amber-500 outline-none">
+                                        <span class="absolute left-3 top-2.5 text-xs font-bold text-gray-500 max-w-full-break">Rp</span>
+                                        <input type="number" id="produk-jual" required min="100" step="50" placeholder="2000" oninput="updateProdukMarginPreview()" class="w-full rounded-xl border border-gray-300 pl-8 pr-3 py-2.5 text-sm focus:border-amber-500 outline-none max-w-full-break">
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Preview Margin per Pcs -->
-                            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between">
-                                <span class="text-xs font-medium text-emerald-800">Estimasi Laba per Pcs:</span>
-                                <span id="produk-margin-preview" class="font-display font-bold text-sm text-emerald-700">Rp 0 (0%)</span>
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between max-w-full-break">
+                                <span class="text-xs font-medium text-emerald-800 max-w-full-break truncate">Estimasi Laba per Pcs:</span>
+                                <span id="produk-margin-preview" class="font-display font-bold text-sm text-emerald-700 max-w-full-break truncate">Rp 0 (0%)</span>
                             </div>
 
-                            <button type="submit" id="btn-submit-produk" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                            <button type="submit" id="btn-submit-produk" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-center">
                                 <i data-lucide="plus" class="w-4 h-4"></i> Simpan Produk
                             </button>
                         </form>
@@ -574,8 +581,8 @@
                 <!-- Daftar Master Produk -->
                 <div class="lg:col-span-7 space-y-4">
                     <div class="bg-white rounded-2xl p-4 shadow-xs border border-amber-100">
-                        <h3 class="font-display font-bold text-base text-gray-800">Daftar Menu Gorengan & Kue</h3>
-                        <p class="text-xs text-gray-500">Harga setor adalah harga jual Anda ke pemilik warung/kantin</p>
+                        <h3 class="font-display font-bold text-base text-gray-800 max-w-full-break">Daftar Menu Gorengan & Kue</h3>
+                        <p class="text-xs text-gray-500 max-w-full-break">Harga setor adalah harga jual Anda ke pemilik warung/kantin</p>
                     </div>
 
                     <div id="produk-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -592,10 +599,10 @@
             <div class="bg-white rounded-2xl p-5 shadow-xs border border-amber-100 space-y-4">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-4">
                     <div>
-                        <h2 class="font-display font-bold text-lg text-gray-800">Laporan & Nota Tagihan WhatsApp</h2>
-                        <p class="text-xs text-gray-500">Filter riwayat titipan dan salin format nota untuk dikirim ke pemilik warung</p>
+                        <h2 class="font-display font-bold text-lg text-gray-800 max-w-full-break">Laporan & Nota Tagihan WhatsApp</h2>
+                        <p class="text-xs text-gray-500 max-w-full-break">Filter riwayat titipan dan salin format nota untuk dikirim ke pemilik warung</p>
                     </div>
-                    <button onclick="copyLaporanWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                    <button onclick="copyLaporanWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-center">
                         <i data-lucide="share-2" class="w-4 h-4"></i> Salin Ringkasan Laporan WA
                     </button>
                 </div>
@@ -603,18 +610,18 @@
                 <!-- Filter Bar -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Filter Tanggal</label>
-                        <input type="date" id="lap-filter-tanggal" onchange="renderLaporan()" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-amber-500 outline-none">
+                        <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1 max-w-full-break">Filter Tanggal</label>
+                        <input type="date" id="lap-filter-tanggal" onchange="renderLaporan()" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-amber-500 outline-none max-w-full-break">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Filter Nama Warung</label>
-                        <select id="lap-filter-warung" onchange="renderLaporan()" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm bg-white focus:border-amber-500 outline-none">
+                        <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1 max-w-full-break">Filter Nama Warung</label>
+                        <select id="lap-filter-warung" onchange="renderLaporan()" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm bg-white focus:border-amber-500 outline-none max-w-full-break">
                             <option value="ALL">Semua Warung / Mitra</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Status Pembayaran</label>
-                        <select id="lap-filter-status" onchange="renderLaporan()" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm bg-white focus:border-amber-500 outline-none">
+                        <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1 max-w-full-break">Status Pembayaran</label>
+                        <select id="lap-filter-status" onchange="renderLaporan()" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm bg-white focus:border-amber-500 outline-none max-w-full-break">
                             <option value="ALL">Semua Status</option>
                             <option value="Belum Lunas">Belum Lunas</option>
                             <option value="Lunas">Lunas</option>
@@ -681,7 +688,7 @@
         // KONFIGURASI API
         // ==========================================
         // GANTI URL INI DENGAN WORKER ANDA SETELAH DEPLOY
-        const API_BASE = 'https://catatkue-api.hanzgaming67.workers.dev/api';
+        const API_BASE = 'https://catatkue-api.YOUR_SUBDOMAIN.workers.dev/api';
 
         // State aplikasi
         let state = {
@@ -753,7 +760,6 @@
             } catch (err) {
                 console.error('Load error:', err);
                 showToast('Gagal memuat data: ' + err.message, 'error');
-                // Fallback ke localStorage jika ada
                 loadLocalFallback();
             }
             refreshAllViews();
@@ -798,7 +804,7 @@
             toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-0 opacity-100 pointer-events-auto`;
             toast.innerHTML = `
                 <i data-lucide="${type === 'success' ? 'check-circle' : 'info'}" class="w-4 h-4 shrink-0"></i>
-                <span>${message}</span>
+                <span class="max-w-full-break truncate">${message}</span>
             `;
             container.appendChild(toast);
             lucide.createIcons();
@@ -864,13 +870,11 @@
         // 4. SEED & CLEAR SERVER DATA
         // ==========================================
         async function seedDemoData() {
-            // Hapus dulu
             await clearAllServerData();
 
             const today = getTodayStr(0);
             const yesterday = getTodayStr(-1);
 
-            // Produk
             const produkData = [
                 { id: 'p1', nama: 'Risoles Mayo', harga_modal: 1500, harga_jual: 2500 },
                 { id: 'p2', nama: 'Bakwan Sayur Udang', harga_modal: 800, harga_jual: 1500 },
@@ -880,7 +884,6 @@
             ];
             for (const p of produkData) await apiPost('/produk', p);
 
-            // Modal
             const modalData = [
                 { id: 'm1', nama: 'Tepung Terigu 3kg, Telur & Panir', kategori: 'Bahan Utama', tanggal: yesterday, nominal: 68000, catatan: 'Belanja di Pasar Pagi' },
                 { id: 'm2', nama: 'Minyak Goreng 2 Liter', kategori: 'Minyak & Bumbu', tanggal: yesterday, nominal: 34000, catatan: 'Minyak kemasan' },
@@ -889,7 +892,6 @@
             ];
             for (const m of modalData) await apiPost('/modal', m);
 
-            // Konsinyasi
             const konsData = [
                 { id: 'k1', warung: 'Warung Kopi Bu Siti', tanggal: yesterday, produk_id: 'p1', produk_nama: 'Risoles Mayo', harga_jual: 2500, titip: 25, sisa: 2, status: 'Lunas' },
                 { id: 'k2', warung: 'Warung Kopi Bu Siti', tanggal: yesterday, produk_id: 'p2', produk_nama: 'Bakwan Sayur Udang', harga_jual: 1500, titip: 30, sisa: 0, status: 'Lunas' },
@@ -903,11 +905,8 @@
         }
 
         async function clearAllServerData() {
-            // Hapus konsinyasi
             for (const k of state.konsinyasi) await apiDelete(`/konsinyasi/${k.id}`);
-            // Hapus modal
             for (const m of state.modal) await apiDelete(`/modal/${m.id}`);
-            // Hapus produk
             for (const p of state.produk) await apiDelete(`/produk/${p.id}`);
 
             state = { produk: [], modal: [], konsinyasi: [] };
@@ -1037,8 +1036,8 @@
             if (state.produk.length === 0) {
                 container.innerHTML = `
                     <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-dashed border-amber-300">
-                        <p class="text-sm font-semibold text-gray-600">Belum ada daftar kue/gorengan.</p>
-                        <p class="text-xs text-gray-400 mt-1">Tambahkan produk melalui formulir di samping.</p>
+                        <p class="text-sm font-semibold text-gray-600 max-w-full-break">Belum ada daftar kue/gorengan.</p>
+                        <p class="text-xs text-gray-400 mt-1 max-w-full-break">Tambahkan produk melalui formulir di samping.</p>
                     </div>
                 `;
                 return;
@@ -1050,19 +1049,19 @@
                     <div class="bg-white rounded-2xl p-4 shadow-xs border border-amber-100 hover:border-amber-300 transition flex flex-col justify-between">
                         <div>
                             <div class="flex items-start justify-between gap-2">
-                                <h4 class="font-display font-bold text-base text-gray-900">${p.nama}</h4>
+                                <h4 class="font-display font-bold text-base text-gray-900 max-w-full-break truncate">${p.nama}</h4>
                                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg ${laba >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600'}">
                                     Laba +${formatRupiah(laba)}
                                 </span>
                             </div>
                             <div class="mt-3 grid grid-cols-2 gap-2 text-xs bg-amber-50/60 p-2.5 rounded-xl">
                                 <div>
-                                    <span class="text-gray-500 block">Modal / pcs</span>
-                                    <span class="font-semibold text-gray-800">${formatRupiah(p.harga_modal)}</span>
+                                    <span class="text-gray-500 block max-w-full-break">Modal / pcs</span>
+                                    <span class="font-semibold text-gray-800 max-w-full-break">${formatRupiah(p.harga_modal)}</span>
                                 </div>
                                 <div>
-                                    <span class="text-gray-500 block">Harga Setor</span>
-                                    <span class="font-bold text-amber-700">${formatRupiah(p.harga_jual)}</span>
+                                    <span class="text-gray-500 block max-w-full-break">Harga Setor</span>
+                                    <span class="font-bold text-amber-700 max-w-full-break">${formatRupiah(p.harga_jual)}</span>
                                 </div>
                             </div>
                         </div>
@@ -1134,7 +1133,7 @@
             if (filtered.length === 0) {
                 container.innerHTML = `
                     <div class="bg-white rounded-2xl p-8 text-center border border-dashed border-orange-200">
-                        <p class="text-sm font-semibold text-gray-600">Belum ada catatan belanja modal.</p>
+                        <p class="text-sm font-semibold text-gray-600 max-w-full-break">Belum ada catatan belanja modal.</p>
                     </div>
                 `;
                 return;
@@ -1144,14 +1143,14 @@
                 <div class="bg-white rounded-2xl p-4 shadow-xs border border-orange-100 flex items-center justify-between gap-3">
                     <div class="space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200">${m.kategori}</span>
-                            <span class="text-xs text-gray-400 font-medium">${formatTanggalIndo(m.tanggal)}</span>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200 max-w-full-break">${m.kategori}</span>
+                            <span class="text-xs text-gray-400 font-medium max-w-full-break">${formatTanggalIndo(m.tanggal)}</span>
                         </div>
-                        <h4 class="font-bold text-sm text-gray-900">${m.nama}</h4>
-                        ${m.catatan ? `<p class="text-xs text-gray-500">${m.catatan}</p>` : ''}
+                        <h4 class="font-bold text-sm text-gray-900 max-w-full-break truncate">${m.nama}</h4>
+                        ${m.catatan ? `<p class="text-xs text-gray-500 max-w-full-break">${m.catatan}</p>` : ''}
                     </div>
                     <div class="flex items-center gap-3 shrink-0">
-                        <span class="font-display font-extrabold text-sm sm:text-base text-orange-700">${formatRupiah(m.nominal)}</span>
+                        <span class="font-display font-extrabold text-sm sm:text-base text-orange-700 max-w-full-break">${formatRupiah(m.nominal)}</span>
                         <button onclick="deleteModal('${m.id}')" title="Hapus" class="p-2 rounded-xl text-gray-400 hover:text-red-600 hover:bg-red-50 transition">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
@@ -1248,7 +1247,7 @@
             if (list.length === 0) {
                 container.innerHTML = `
                     <div class="bg-white rounded-2xl p-8 text-center border border-dashed border-amber-200">
-                        <p class="text-sm font-semibold text-gray-600">Tidak ada catatan titip jual untuk filter ini.</p>
+                        <p class="text-sm font-semibold text-gray-600 max-w-full-break">Tidak ada catatan titip jual untuk filter ini.</p>
                     </div>
                 `;
                 return;
@@ -1264,9 +1263,9 @@
                         <div class="flex items-start justify-between gap-2">
                             <div>
                                 <div class="flex items-center gap-2">
-                                    <span class="font-display font-bold text-base text-gray-900">${k.warung}</span>
+                                    <span class="font-display font-bold text-base text-gray-900 max-w-full-break truncate">${k.warung}</span>
                                 </div>
-                                <p class="text-xs text-gray-500 mt-0.5">${formatTanggalIndo(k.tanggal)} &bull; <strong class="text-amber-700">${k.produk_nama}</strong> (${formatRupiah(k.harga_jual)})</p>
+                                <p class="text-xs text-gray-500 mt-0.5 max-w-full-break">${formatTanggalIndo(k.tanggal)} &bull; <strong class="text-amber-700">${k.produk_nama}</strong> (${formatRupiah(k.harga_jual)})</p>
                             </div>
                             <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${isLunas ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
                                 ${k.status}
@@ -1275,19 +1274,19 @@
 
                         <div class="grid grid-cols-4 gap-2 bg-gray-50 p-2.5 rounded-xl text-center text-xs">
                             <div>
-                                <span class="text-gray-400 block text-[11px]">Titip</span>
+                                <span class="text-gray-400 block text-[11px] max-w-full-break">Titip</span>
                                 <span class="font-bold text-gray-800">${k.titip}</span>
                             </div>
                             <div>
-                                <span class="text-gray-400 block text-[11px]">Sisa</span>
+                                <span class="text-gray-400 block text-[11px] max-w-full-break">Sisa</span>
                                 <span class="font-bold text-rose-600">${k.sisa}</span>
                             </div>
                             <div>
-                                <span class="text-gray-400 block text-[11px]">Laku</span>
+                                <span class="text-gray-400 block text-[11px] max-w-full-break">Laku</span>
                                 <span class="font-bold text-emerald-600">${laku}</span>
                             </div>
                             <div class="border-l border-gray-200">
-                                <span class="text-gray-400 block text-[11px]">Tagihan</span>
+                                <span class="text-gray-400 block text-[11px] max-w-full-break">Tagihan</span>
                                 <span class="font-extrabold text-amber-800">${formatRupiah(tagihan)}</span>
                             </div>
                         </div>
@@ -1470,8 +1469,8 @@
             if (pendingKons.length === 0) {
                 pendingContainer.innerHTML = `
                     <div class="text-center py-8 bg-emerald-50/50 rounded-xl border border-emerald-100">
-                        <p class="text-sm font-semibold text-emerald-700">Semua setoran warung sudah lunas!</p>
-                        <p class="text-xs text-gray-500 mt-1">Tidak ada tagihan tertunda saat ini.</p>
+                        <p class="text-sm font-semibold text-emerald-700 max-w-full-break">Semua setoran warung sudah lunas!</p>
+                        <p class="text-xs text-gray-500 mt-1 max-w-full-break">Tidak ada tagihan tertunda saat ini.</p>
                     </div>
                 `;
             } else {
@@ -1480,12 +1479,12 @@
                     const tagihan = laku * k.harga_jual;
                     return `
                         <div class="flex items-center justify-between p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 gap-3">
-                            <div>
-                                <p class="font-bold text-sm text-gray-900">${k.warung}</p>
-                                <p class="text-xs text-gray-600">${formatTanggalIndo(k.tanggal)} &bull; ${k.produk_nama} (Titip ${k.titip}, Sisa ${k.sisa})</p>
+                            <div class="min-w-0">
+                                <p class="font-bold text-sm text-gray-900 max-w-full-break truncate">${k.warung}</p>
+                                <p class="text-xs text-gray-600 max-w-full-break truncate">${formatTanggalIndo(k.tanggal)} &bull; ${k.produk_nama} (Titip ${k.titip}, Sisa ${k.sisa})</p>
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
-                                <span class="font-display font-bold text-sm text-rose-600">${formatRupiah(tagihan)}</span>
+                                <span class="font-display font-bold text-sm text-rose-600 max-w-full-break truncate">${formatRupiah(tagihan)}</span>
                                 <button onclick="openRekonModal('${k.id}')" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg transition">
                                     Setor
                                 </button>
@@ -1551,8 +1550,8 @@
                 return `
                     <tr class="hover:bg-amber-50/40 transition">
                         <td class="py-3 px-4 text-xs text-gray-600 whitespace-nowrap">${formatTanggalIndo(k.tanggal)}</td>
-                        <td class="py-3 px-4 font-bold text-gray-900">${k.warung}</td>
-                        <td class="py-3 px-4 text-gray-700">${k.produk_nama} <span class="text-xs text-gray-400">(@${formatRupiah(k.harga_jual)})</span></td>
+                        <td class="py-3 px-4 font-bold text-gray-900 max-w-full-break truncate">${k.warung}</td>
+                        <td class="py-3 px-4 text-gray-700 max-w-full-break truncate">${k.produk_nama} <span class="text-xs text-gray-400">(@${formatRupiah(k.harga_jual)})</span></td>
                         <td class="py-3 px-4 text-center text-xs whitespace-nowrap">
                             <span class="font-semibold">${k.titip}</span> /
                             <span class="text-rose-600 font-semibold">${k.sisa}</span> /
