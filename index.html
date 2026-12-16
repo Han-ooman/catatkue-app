@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -154,7 +154,10 @@
                     <i data-lucide="cookie" class="w-4 h-4"></i> Master Produk
                 </button>
                 <button onclick="switchTab('laporan')" data-tab="laporan" class="nav-tab text-amber-50 hover:bg-white/10 px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition">
-                    <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Riwayat & Nota WA
+                    <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Laporan & Analisa
+                </button>
+                <button onclick="switchTab('stok')" data-tab="stok" class="nav-tab text-amber-50 hover:bg-white/10 px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition">
+                    <i data-lucide="package" class="w-4 h-4"></i> Stok & Barang
                 </button>
             </div>
         </nav>
@@ -167,11 +170,11 @@
         <!-- TAB 1: DASHBOARD RINGKASAN                 -->
         <!-- ========================================== -->
         <section id="tab-dashboard" class="tab-content space-y-6">
-            <!-- Filter Periode Dashboard -->
-            <div class="glass-card rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <!-- Header + Filter Periode Dashboard -->
+            <div class="glass-card rounded-2xl p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 class="font-display font-bold text-lg text-gray-800 max-w-full-break">Ringkasan Usaha</h2>
-                    <p class="text-xs text-gray-500 max-w-full-break">Pantau modal belanja, omzet laku, dan sisa titipan warung</p>
+                    <p class="text-xs text-gray-500 max-w-full-break">Lihat kondisi usaha Anda secara cepat: modal, penjualan, laba, dan tagihan yang belum disetor.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <select id="dash-filter-type" onchange="toggleDashFilterInput()" class="bg-amber-50 border border-amber-200 text-gray-800 text-sm rounded-xl px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500 max-w-full md:max-w-48">
@@ -182,6 +185,26 @@
                     </select>
                     <input type="date" id="dash-custom-date" onchange="renderDashboard()" class="hidden bg-white border border-amber-200 text-gray-800 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500 max-w-full">
                 </div>
+            </div>
+
+            <!-- Aksi Cepat -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <button onclick="switchTab('konsinyasi')" class="bg-white border border-amber-200 hover:border-amber-400 hover:shadow-sm rounded-2xl p-3 text-left transition">
+                    <div class="flex items-center gap-2 text-amber-700 mb-1"><i data-lucide="plus-circle" class="w-4 h-4"></i><span class="text-xs font-bold">Catat Titipan</span></div>
+                    <p class="text-[11px] text-gray-500">Setor kue ke warung</p>
+                </button>
+                <button onclick="openRekonShortcut()" class="bg-white border border-rose-200 hover:border-rose-400 hover:shadow-sm rounded-2xl p-3 text-left transition">
+                    <div class="flex items-center gap-2 text-rose-700 mb-1"><i data-lucide="hand-coins" class="w-4 h-4"></i><span class="text-xs font-bold">Terima Setoran</span></div>
+                    <p class="text-[11px] text-gray-500">Update sisa & lunas</p>
+                </button>
+                <button onclick="switchTab('modal')" class="bg-white border border-orange-200 hover:border-orange-400 hover:shadow-sm rounded-2xl p-3 text-left transition">
+                    <div class="flex items-center gap-2 text-orange-700 mb-1"><i data-lucide="shopping-cart" class="w-4 h-4"></i><span class="text-xs font-bold">Catat Modal</span></div>
+                    <p class="text-[11px] text-gray-500">Belanja bahan baku</p>
+                </button>
+                <button onclick="switchTab('laporan')" class="bg-white border border-emerald-200 hover:border-emerald-400 hover:shadow-sm rounded-2xl p-3 text-left transition">
+                    <div class="flex items-center gap-2 text-emerald-700 mb-1"><i data-lucide="share-2" class="w-4 h-4"></i><span class="text-xs font-bold">Kirim Nota WA</span></div>
+                    <p class="text-[11px] text-gray-500">Salin laporan ke WA</p>
+                </button>
             </div>
 
             <!-- 4 KPI Cards Utama -->
@@ -235,6 +258,49 @@
                 </div>
             </div>
 
+            <!-- Analisa Penghasilan Detail -->
+            <div class="bg-white rounded-2xl p-5 shadow-xs border border-amber-100">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="font-display font-bold text-base text-gray-800 flex items-center gap-2 max-w-full-break">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-amber-600"></i> Analisa Penghasilan
+                        </h3>
+                        <p class="text-xs text-gray-500 mt-0.5">Penjelasan sederhana: berapa uang masuk, berapa modal keluar, dan berapa laba bersihnya.</p>
+                    </div>
+                    <span id="dash-period-label" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Periode: Bulan Ini</span>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div class="rounded-xl bg-gray-50 border border-gray-200 p-3">
+                        <p class="text-[11px] font-semibold text-gray-500 uppercase">Omzet (uang masuk)</p>
+                        <p id="analisa-omzet" class="font-display font-extrabold text-lg text-gray-900 mt-1">Rp 0</p>
+                        <p class="text-[11px] text-gray-500 mt-1">Dari barang yang laku terjual</p>
+                    </div>
+                    <div class="rounded-xl bg-orange-50 border border-orange-200 p-3">
+                        <p class="text-[11px] font-semibold text-orange-600 uppercase">Modal keluar</p>
+                        <p id="analisa-modal" class="font-display font-extrabold text-lg text-orange-800 mt-1">Rp 0</p>
+                        <p class="text-[11px] text-orange-700/80 mt-1">Belanja bahan baku</p>
+                    </div>
+                    <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+                        <p class="text-[11px] font-semibold text-emerald-600 uppercase">Laba bersih</p>
+                        <p id="analisa-laba" class="font-display font-extrabold text-lg text-emerald-800 mt-1">Rp 0</p>
+                        <p id="analisa-laba-note" class="text-[11px] text-emerald-700/80 mt-1">Omzet - modal</p>
+                    </div>
+                    <div class="rounded-xl bg-blue-50 border border-blue-200 p-3">
+                        <p class="text-[11px] font-semibold text-blue-600 uppercase">Margin laba</p>
+                        <p id="analisa-margin" class="font-display font-extrabold text-lg text-blue-800 mt-1">0%</p>
+                        <p class="text-[11px] text-blue-700/80 mt-1">Persen laba dari omzet</p>
+                    </div>
+                    <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 col-span-2 lg:col-span-1">
+                        <p class="text-[11px] font-semibold text-amber-700 uppercase">Rata-rata / transaksi</p>
+                        <p id="analisa-rata" class="font-display font-extrabold text-lg text-amber-900 mt-1">Rp 0</p>
+                        <p id="analisa-rata-note" class="text-[11px] text-amber-700/80 mt-1">0 transaksi titipan</p>
+                    </div>
+                </div>
+                <div id="analisa-insight" class="mt-4 p-3 rounded-xl bg-amber-50/70 border border-amber-100 text-sm text-gray-700">
+                    <!-- insight -->
+                </div>
+            </div>
+
             <!-- Statistik Stok & Performa Produk -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- Perbandingan Titip vs Laku vs Sisa -->
@@ -269,15 +335,16 @@
                             <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
                                 <div id="stat-bar" class="bg-gradient-to-r from-amber-500 to-emerald-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
                             </div>
+                            <p id="stat-persen-note" class="text-[11px] text-gray-500 mt-1">Semakin tinggi persentase, semakin sedikit sisa balik.</p>
                         </div>
                     </div>
 
-                    <div class="mt-6 pt-4 border-t border-gray-100 flex gap-2 flex-col sm:flex-row">
-                        <button onclick="switchTab('konsinyasi')" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs text-center">
+                    <div class="mt-6 pt-4 border-t border-gray-100 grid grid-cols-2 gap-2">
+                        <button onclick="switchTab('konsinyasi')" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs text-center">
                             <i data-lucide="plus-circle" class="w-4 h-4"></i> Catat Titipan
                         </button>
-                        <button onclick="switchTab('modal')" class="flex-1 bg-orange-100 hover:bg-orange-200 text-orange-800 text-xs font-semibold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 text-center">
-                            <i data-lucide="shopping-cart" class="w-4 h-4"></i> Catat Modal
+                        <button onclick="switchTab('stok')" class="bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 text-center border border-amber-200">
+                            <i data-lucide="package" class="w-4 h-4"></i> Lihat Stok Detail
                         </button>
                     </div>
                 </div>
@@ -286,12 +353,46 @@
                 <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-xs border border-amber-100">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="font-display font-bold text-base text-gray-800 flex items-center gap-2 max-w-full-break">
-                            <i data-lucide="bell-ring" class="w-5 h-5 text-orange-500"></i> Perlu Rekonsiliasi / Belum Lunas
+                            <i data-lucide="bell-ring" class="w-5 h-5 text-orange-500"></i> Perlu Diambil Setorannya (Belum Lunas)
                         </h3>
                         <button onclick="switchTab('konsinyasi')" class="text-xs font-semibold text-amber-600 hover:text-amber-700">Lihat Semua &rarr;</button>
                     </div>
-                    <div id="dash-pending-list" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                    <p class="text-xs text-gray-500 mb-3">Ini daftar titipan yang uangnya belum diterima. Klik <b>Setor</b> saat warung sudah bayar.</p>
+                    <div id="dash-pending-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
                         <!-- Diisi oleh JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performa Produk & Warung -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl p-5 shadow-xs border border-amber-100">
+                    <div class="flex items-center justify-between mb-4 gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-base text-gray-800 flex items-center gap-2">
+                                <i data-lucide="cookie" class="w-5 h-5 text-amber-600"></i> Produk Paling Menguntungkan
+                            </h3>
+                            <p class="text-xs text-gray-500 mt-0.5">Berdasarkan periode yang dipilih di atas.</p>
+                        </div>
+                        <button onclick="switchTab('stok')" class="text-xs font-semibold text-amber-600 hover:text-amber-700">Detail stok</button>
+                    </div>
+                    <div id="dash-top-produk" class="space-y-3">
+                        <!-- Diisi JS -->
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-xs border border-amber-100">
+                    <div class="flex items-center justify-between mb-4 gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-base text-gray-800 flex items-center gap-2">
+                                <i data-lucide="store" class="w-5 h-5 text-amber-600"></i> Performa per Warung
+                            </h3>
+                            <p class="text-xs text-gray-500 mt-0.5">Lihat warung mana yang paling laku dan mana yang masih nunggak.</p>
+                        </div>
+                        <button onclick="switchTab('laporan')" class="text-xs font-semibold text-amber-600 hover:text-amber-700">Buka laporan</button>
+                    </div>
+                    <div id="dash-warung-perf" class="space-y-3">
+                        <!-- Diisi JS -->
                     </div>
                 </div>
             </div>
@@ -654,11 +755,64 @@
             </div>
         </section>
 
+        <!-- ========================================== -->
+        <!-- TAB 6: STOK & BARANG (ANALISA PERPRODUK) -->
+        <!-- ========================================== -->
+        <section id="tab-stok" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 shadow-xs border border-amber-100">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-gray-800 flex items-center gap-2">
+                            <span class="p-2 bg-amber-100 text-amber-700 rounded-xl"><i data-lucide="package" class="w-5 h-5"></i></span>
+                            Stok & Analisa Barang
+                        </h2>
+                        <p class="text-xs text-gray-500 mt-1">Pantau stok barang yang dititipkan, mana yang laku, mana yang balik, dan berapa laba per produk.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="switchTab('konsinyasi')" class="px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700">+ Catat Titipan</button>
+                        <button onclick="switchTab('produk')" class="px-3 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold hover:bg-amber-100">Kelola Produk</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                <!-- Analisa Penghasilan per Produk -->
+                <div class="xl:col-span-8 space-y-6">
+                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-amber-100">
+                        <div class="mb-4">
+                            <h3 class="font-display font-bold text-base text-gray-800 flex items-center gap-2">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-amber-600"></i> Analisa Penghasilan per Produk
+                            </h3>
+                            <p class="text-xs text-gray-500 mt-1">Lihat produk mana yang paling laku dan paling menguntungkan. Ini membantu Anda memutuskan produk apa yang perlu diperbanyak.</p>
+                        </div>
+                        <div id="produk-analisa-container" class="space-y-4">
+                            <!-- Diisi oleh JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stok Barang di Warung -->
+                <div class="xl:col-span-4 space-y-6">
+                    <div class="bg-white rounded-2xl p-5 shadow-xs border border-amber-100 xl:sticky top-28">
+                        <div class="mb-4">
+                            <h3 class="font-display font-bold text-base text-gray-800 flex items-center gap-2">
+                                <i data-lucide="store" class="w-5 h-5 text-rose-600"></i> Barang/Uang Masih di Warung
+                            </h3>
+                            <p class="text-xs text-gray-500 mt-1">Daftar titipan yang belum lunas. Gunakan ini untuk cek stok/uang yang masih menggantung di warung.</p>
+                        </div>
+                        <div id="stok-warung-container" class="space-y-4">
+                            <!-- Diisi oleh JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Bottom Navigation Bar (Khusus Mobile) -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-amber-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] z-40 px-1 py-1.5">
-        <div class="grid grid-cols-5 gap-1">
+        <div class="grid grid-cols-6 gap-0.5">
             <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-amber-600 bg-amber-50 font-semibold">
                 <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
                 <span class="text-[10px] mt-0.5">Ringkasan</span>
@@ -678,6 +832,10 @@
             <button onclick="switchTab('laporan')" data-tab="laporan" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-gray-500 font-medium">
                 <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
                 <span class="text-[10px] mt-0.5">Laporan</span>
+            </button>
+            <button onclick="switchTab('stok')" data-tab="stok" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-gray-500 font-medium">
+                <i data-lucide="package" class="w-5 h-5"></i>
+                <span class="text-[10px] mt-0.5">Stok</span>
             </button>
         </div>
     </nav>
@@ -1331,7 +1489,7 @@
             currentRekonHarga = item.harga_jual;
             document.getElementById('rekon-id').value = item.id;
             document.getElementById('rekon-warung-title').textContent = item.warung;
-            document.getElementById('rekon-produk-info').textContent = `${item.produk_nama} • Harga Setor ${formatRupiah(item.harga_jual)}/pcs`;
+            document.getElementById('rekon-produk-info').textContent = `${item.produk_nama} â€¢ Harga Setor ${formatRupiah(item.harga_jual)}/pcs`;
             document.getElementById('rekon-titip').value = item.titip;
             document.getElementById('rekon-sisa').value = item.sisa;
             document.getElementById('rekon-sisa').max = item.titip;
@@ -1347,6 +1505,19 @@
             const modal = document.getElementById('rekon-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+        }
+
+        // Shortcut tombol terima setoran di dashboard: pilih yang belum lunas pertama
+        function openRekonShortcut() {
+            const pending = state.konsinyasi.filter(k => k.status === 'Belum Lunas');
+            if (pending.length === 0) {
+                showToast('Semua titipan sudah lunas, tidak ada yang perlu disetor.', 'info');
+                return;
+            }
+            switchTab('konsinyasi');
+            setTimeout(() => {
+                openRekonModal(pending[0].id);
+            }, 100);
         }
 
         function calculateRekonModal() {
@@ -1493,6 +1664,157 @@
                     `;
                 }).join('');
             }
+
+            // Update Periode Label
+            const periodType = document.getElementById('dash-filter-type').value;
+            const today = getTodayStr(0);
+            let periodLabel = 'Periode: Bulan Ini';
+            if (periodType === 'today') periodLabel = 'Periode: Hari Ini';
+            else if (periodType === 'custom_date') {
+                const cd = document.getElementById('dash-custom-date').value;
+                periodLabel = cd ? `Periode: ${cd}` : 'Periode: Bulan Ini';
+            }
+            document.getElementById('dash-period-label').textContent = periodLabel;
+
+            // ========== ANALISA PENGHASILAN BARU ==========
+            // Perhitungan detail untuk panel analisa
+            let totalModalA = 0;
+            let totalOmzetA = 0;
+            let totalTitipA = 0;
+            let totalLakuA = 0;
+
+            state.konsinyasi.forEach(k => {
+                if (filterByDashboardPeriod(k.tanggal)) {
+                    totalTitipA += k.titip;
+                    const laku = Math.max(0, k.titip - k.sisa);
+                    totalLakuA += laku;
+                    totalOmzetA += laku * k.harga_jual;
+                }
+            });
+            // Cuma modal dari periode yang dipilih
+            state.modal.forEach(m => {
+                if (filterByDashboardPeriod(m.tanggal)) {
+                    totalModalA += m.nominal;
+                }
+            });
+
+            const profitA = totalOmzetA - totalModalA;
+            const marginA = totalOmzetA > 0 ? Math.round((profitA / totalOmzetA) * 100) : 0;
+
+            // Rata-rata per transaksi
+            const transA = filteredKons.length;
+            const rataA = transA > 0 ? Math.round(totalOmzetA / transA) : 0;
+
+            // Update panel analisa
+            document.getElementById('analisa-omzet').textContent = formatRupiah(totalOmzetA);
+            document.getElementById('analisa-modal').textContent = formatRupiah(totalModalA);
+            document.getElementById('analisa-laba').textContent = formatRupiah(profitA);
+            document.getElementById('analisa-laba-note').textContent = profitA >= 0 ? 'Usaha untung' : 'Masih rugi';
+            document.getElementById('analisa-margin').textContent = `${marginA}%`;
+            document.getElementById('analisa-rata').textContent = formatRupiah(rataA);
+            document.getElementById('analisa-rata-note').textContent = `${transA} transaksi titipan`;
+
+            // Insight ringkas
+            let insight = '';
+            if (profitA > 0 && marginA >= 20) {
+                insight = 'âœ… Usaha sehat! Margin laba Anda di atas 20%. Lanjutkan!';
+            } else if (profitA > 0) {
+                insight = 'âš ï¸ Laba tercatat, namun margin masih minim. Coba kurangi modal atau naikkan harga.';
+            } else if (profitA === 0) {
+                insight = 'ðŸ“Š Modal sudah tertutup omzet (Break-Even). Coba naikkan harga setor sedikit.';
+            } else {
+                insight = 'âŒ Masih rugi. Cek kembali harga modal dan harga setor per produk.';
+            }
+            document.getElementById('analisa-insight').innerHTML = `<p class="font-semibold">${insight}</p>`;
+
+            // ========== TOP PRODUK ==========
+            // Hitung total laku dan tagihan per produk
+            const produkStats = {};
+            filteredKons.forEach(k => {
+                const pId = k.produk_id;
+                if (!produkStats[pId]) {
+                    produkStats[pId] = {
+                        nama: k.produk_nama,
+                        totalTitip: 0,
+                        totalLaku: 0,
+                        totalTagihan: 0,
+                        hargaJual: k.harga_jual
+                    };
+                }
+                produkStats[pId].totalTitip += k.titip;
+                const laku = Math.max(0, k.titip - k.sisa);
+                produkStats[pId].totalLaku += laku;
+                produkStats[pId].totalTagihan += laku * k.harga_jual;
+            });
+
+            // Urutkan berdasarkan total laku
+            const sortedProduk = Object.values(produkStats).sort((a, b) => b.totalLaku - a.totalLaku);
+            const topProdukContainer = document.getElementById('dash-top-produk');
+            if (sortedProduk.length === 0) {
+                topProdukContainer.innerHTML = `<p class="text-sm text-gray-500">Belum ada data transaksi.</p>`;
+            } else {
+                topProdukContainer.innerHTML = sortedProduk.slice(0, 5).map(p => {
+                    const margin = p.hargaJual > 0 ? Math.round((p.totalTagihan / (p.totalLaku * p.hargaJual)) * 100) : 0;
+                    return `
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-amber-50 border border-amber-100">
+                            <div class="flex items-center gap-3">
+                                <span class="font-semibold text-gray-800 max-w-full-break truncate">${p.nama}</span>
+                                <span class="text-[11px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded text-emerald-700">${p.totalLaku} pcs</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-bold text-amber-700 text-sm">${formatRupiah(p.totalTagihan)}</span>
+                                <span class="text-[11px] text-amber-500">Laba ${margin}%</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // ========== PERFORMA WARUNG ==========
+            const warungStats = {};
+            filteredKons.forEach(k => {
+                if (!warungStats[k.warung]) {
+                    warungStats[k.warung] = {
+                        totalTitip: 0,
+                        totalLaku: 0,
+                        totalTagihan: 0,
+                        totalSisa: 0,
+                        trans: 0,
+                        statusLunas: 0,
+                        statusBelumLunas: 0
+                    };
+                }
+                warungStats[k.warung].totalTitip += k.titip;
+                warungStats[k.warung].totalSisa += k.sisa;
+                const laku = Math.max(0, k.titip - k.sisa);
+                warungStats[k.warung].totalLaku += laku;
+                warungStats[k.warung].totalTagihan += laku * k.harga_jual;
+                warungStats[k.warung].trans += 1;
+                if (k.status === 'Lunas') warungStats[k.warung].statusLunas += 1;
+                else warungStats[k.warung].statusBelumLunas += 1;
+            });
+
+            const sortedWarung = Object.entries(warungStats).sort((a, b) => b[1].totalLaku - a[1].totalLaku);
+            const warungContainer = document.getElementById('dash-warung-perf');
+            if (sortedWarung.length === 0) {
+                warungContainer.innerHTML = `<p class="text-sm text-gray-500">Belum ada data transaksi.</p>`;
+            } else {
+                warungContainer.innerHTML = sortedWarung.slice(0, 5).map(([warung, stats]) => {
+                    const persenSisa = stats.totalTitip > 0 ? Math.round((stats.totalSisa / stats.totalTitip) * 100) : 0;
+                    return `
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-amber-50 border border-amber-100">
+                            <div class="flex items-center gap-3">
+                                <span class="font-semibold text-gray-800 truncate">${warung}</span>
+                                <span class="text-[11px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">${stats.totalLaku} pcs</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-bold text-amber-700 text-sm">${formatRupiah(stats.totalTagihan)}</span>
+                                <span class="text-[11px] text-amber-500">/${stats.trans} trx</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
         }
 
         // ==========================================
@@ -1605,13 +1927,13 @@
                 `Produk : ${k.produk_nama}\n` +
                 `Harga Setor : ${formatRupiah(k.harga_jual)} / pcs\n` +
                 `----------------------------------\n` +
-                `• Jumlah Titip : ${k.titip} pcs\n` +
-                `• Sisa / Retur : ${k.sisa} pcs\n` +
-                `• *Laku Terjual : ${laku} pcs*\n` +
+                `â€¢ Jumlah Titip : ${k.titip} pcs\n` +
+                `â€¢ Sisa / Retur : ${k.sisa} pcs\n` +
+                `â€¢ *Laku Terjual : ${laku} pcs*\n` +
                 `----------------------------------\n` +
                 `*TOTAL TAGIHAN : ${formatRupiah(tagihan)}*\n` +
                 `Status : ${k.status.toUpperCase()}\n\n` +
-                `Terima kasih atas kerjasamanya! 🙏`;
+                `Terima kasih atas kerjasamanya! ðŸ™`;
 
             copyTextToClipboard(nota, `Nota tagihan untuk ${k.warung} berhasil disalin!`);
         }
@@ -1651,7 +1973,236 @@
         }
 
         // ==========================================
-        // 11. REFRESH & INITIALIZATION
+        // 11. STOK & ANALISA DETAIL
+        // ==========================================
+        function getProdukStats(filterFn = null) {
+            const map = {};
+            // seed from master produk so products with no transactions still appear
+            state.produk.forEach(p => {
+                map[p.id] = {
+                    id: p.id,
+                    nama: p.nama,
+                    harga_modal: Number(p.harga_modal) || 0,
+                    harga_jual: Number(p.harga_jual) || 0,
+                    dititip: 0,
+                    laku: 0,
+                    sisa: 0,
+                    omzet: 0,
+                    modalTerjual: 0,
+                    laba: 0,
+                    transaksi: 0,
+                    belumLunasQty: 0,
+                    belumLunasNominal: 0
+                };
+            });
+
+            state.konsinyasi.forEach(k => {
+                if (filterFn && !filterFn(k)) return;
+                const id = k.produk_id;
+                if (!map[id]) {
+                    map[id] = {
+                        id,
+                        nama: k.produk_nama || 'Produk',
+                        harga_modal: 0,
+                        harga_jual: Number(k.harga_jual) || 0,
+                        dititip: 0, laku: 0, sisa: 0, omzet: 0, modalTerjual: 0, laba: 0, transaksi: 0,
+                        belumLunasQty: 0, belumLunasNominal: 0
+                    };
+                }
+                const laku = Math.max(0, (Number(k.titip) || 0) - (Number(k.sisa) || 0));
+                const omzet = laku * (Number(k.harga_jual) || 0);
+                const modalTerjual = laku * (Number(map[id].harga_modal) || 0);
+                map[id].dititip += Number(k.titip) || 0;
+                map[id].sisa += Number(k.sisa) || 0;
+                map[id].laku += laku;
+                map[id].omzet += omzet;
+                map[id].modalTerjual += modalTerjual;
+                map[id].laba += (omzet - modalTerjual);
+                map[id].transaksi += 1;
+                if (k.status === 'Belum Lunas') {
+                    map[id].belumLunasQty += laku; // pcs laku tapi belum dibayar
+                    map[id].belumLunasNominal += omzet;
+                }
+            });
+
+            return Object.values(map);
+        }
+
+        function renderProdukAnalisa() {
+            const container = document.getElementById('produk-analisa-container');
+            if (!container) return;
+
+            const stats = getProdukStats().filter(p => p.transaksi > 0 || state.produk.find(mp => mp.id === p.id));
+            if (stats.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 bg-amber-50/50 rounded-xl border border-dashed border-amber-200">
+                        <p class="text-sm font-semibold text-gray-700">Belum ada data produk.</p>
+                        <p class="text-xs text-gray-500 mt-1">Tambahkan produk dan catat titipan untuk melihat analisa.</p>
+                    </div>`;
+                return;
+            }
+
+            // sort by laba desc then omzet
+            stats.sort((a,b) => (b.laba - a.laba) || (b.omzet - a.omzet));
+            const maxOmzet = Math.max(...stats.map(s => s.omzet), 1);
+
+            const totalLaba = stats.reduce((s,p)=>s+p.laba,0);
+            const totalOmzet = stats.reduce((s,p)=>s+p.omzet,0);
+
+            container.innerHTML = `
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-2">
+                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                        <p class="text-[11px] text-emerald-700 font-semibold uppercase">Total Laba Produk</p>
+                        <p class="font-display font-extrabold text-lg ${totalLaba>=0?'text-emerald-800':'text-rose-700'}">${formatRupiah(totalLaba)}</p>
+                        <p class="text-[11px] text-gray-500">Dari produk yang terjual</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
+                        <p class="text-[11px] text-amber-700 font-semibold uppercase">Total Omzet Produk</p>
+                        <p class="font-display font-extrabold text-lg text-amber-900">${formatRupiah(totalOmzet)}</p>
+                        <p class="text-[11px] text-gray-500">Akumulasi semua produk</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-blue-50 border border-blue-100 col-span-2 sm:col-span-1">
+                        <p class="text-[11px] text-blue-700 font-semibold uppercase">Produk Terlaris</p>
+                        <p class="font-display font-extrabold text-base text-blue-900 mt-1 truncate">${stats.filter(s=>s.laku>0).sort((a,b)=>b.laku-a.laku)[0]?.nama || '-'}</p>
+                        <p class="text-[11px] text-gray-500">${stats.filter(s=>s.laku>0).sort((a,b)=>b.laku-a.laku)[0]?.laku || 0} pcs laku</p>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    ${stats.map(p => {
+                        const sellThrough = p.dititip > 0 ? Math.round((p.laku / p.dititip) * 100) : 0;
+                        const margin = p.omzet > 0 ? Math.round((p.laba / p.omzet) * 100) : 0;
+                        const bar = Math.max(4, Math.round((p.omzet / maxOmzet) * 100));
+                        const labaColor = p.laba >= 0 ? 'text-emerald-700' : 'text-rose-600';
+                        return `
+                        <div class="p-4 rounded-xl border border-gray-200 bg-gray-50/50">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <h4 class="font-bold text-gray-900 truncate">${p.nama}</h4>
+                                        <span class="text-[10px] px-2 py-0.5 rounded-full ${margin>=30?'bg-emerald-100 text-emerald-700':margin>=0?'bg-amber-100 text-amber-700':'bg-rose-100 text-rose-700'} font-bold">Margin ${margin}%</span>
+                                    </div>
+                                    <p class="text-[11px] text-gray-500 mt-0.5">Modal ${formatRupiah(p.harga_modal)} / Jual ${formatRupiah(p.harga_jual)} per pcs</p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <p class="text-[11px] text-gray-500">Laba bersih</p>
+                                    <p class="font-display font-extrabold ${labaColor}">${formatRupiah(p.laba)}</p>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <div class="flex justify-between text-[11px] text-gray-500 mb-1">
+                                    <span>Omzet: <span class="font-semibold text-gray-700">${formatRupiah(p.omzet)}</span></span>
+                                    <span>Laku ${p.laku}/${p.dititip} pcs (${sellThrough}%)</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-amber-500 to-emerald-500 h-2 rounded-full" style="width:${bar}%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-3 grid grid-cols-4 gap-2 text-center text-[11px]">
+                                <div class="bg-white rounded-lg p-2 border border-gray-100"><p class="text-gray-400">Dititip</p><p class="font-bold text-gray-800">${p.dititip}</p></div>
+                                <div class="bg-white rounded-lg p-2 border border-gray-100"><p class="text-gray-400">Laku</p><p class="font-bold text-emerald-700">${p.laku}</p></div>
+                                <div class="bg-white rounded-lg p-2 border border-gray-100"><p class="text-gray-400">Sisa</p><p class="font-bold text-rose-600">${p.sisa}</p></div>
+                                <div class="bg-white rounded-lg p-2 border border-gray-100"><p class="text-gray-400">Belum Bayar</p><p class="font-bold text-amber-700">${formatRupiah(p.belumLunasNominal)}</p></div>
+                            </div>
+                        </div>`;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderStokBarang() {
+            const container = document.getElementById('stok-warung-container');
+            if (!container) return;
+
+            // "Stok di warung" = item yang masih berstatus Belum Lunas (belum disetor/direkonsiliasi final)
+            // Kita tampilkan detail per titipan yang belum lunas + ringkasan per produk
+            const pending = state.konsinyasi
+                .filter(k => k.status === 'Belum Lunas')
+                .sort((a,b) => a.tanggal.localeCompare(b.tanggal));
+
+            const totalOutstanding = pending.reduce((sum, k) => {
+                const laku = Math.max(0, (Number(k.titip)||0) - (Number(k.sisa)||0));
+                return sum + (laku * (Number(k.harga_jual)||0));
+            }, 0);
+            const totalPcsOut = pending.reduce((sum,k) => sum + (Number(k.titip)||0) - (Number(k.sisa)||0), 0);
+
+            // ringkasan per warung
+            const byWarung = {};
+            pending.forEach(k => {
+                if (!byWarung[k.warung]) byWarung[k.warung] = { warung: k.warung, items: 0, pcs: 0, nominal: 0, list: [] };
+                const laku = Math.max(0, (Number(k.titip)||0) - (Number(k.sisa)||0));
+                const nominal = laku * (Number(k.harga_jual)||0);
+                byWarung[k.warung].items += 1;
+                byWarung[k.warung].pcs += laku;
+                byWarung[k.warung].nominal += nominal;
+                byWarung[k.warung].list.push({ ...k, laku, nominal });
+            });
+            const warungList = Object.values(byWarung).sort((a,b)=>b.nominal-a.nominal);
+
+            const summaryHtml = `
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="p-3 rounded-xl bg-rose-50 border border-rose-100">
+                        <p class="text-[11px] text-rose-600 font-semibold uppercase">Uang Belum Diambil</p>
+                        <p class="font-display font-extrabold text-lg text-rose-700">${formatRupiah(totalOutstanding)}</p>
+                        <p class="text-[11px] text-gray-500">${pending.length} catatan titipan</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
+                        <p class="text-[11px] text-amber-700 font-semibold uppercase">Pcs Belum Disetor</p>
+                        <p class="font-display font-extrabold text-lg text-amber-900">${totalPcsOut} <span class="text-sm font-semibold">pcs</span></p>
+                        <p class="text-[11px] text-gray-500">Perkiraan barang laku di warung</p>
+                    </div>
+                </div>
+            `;
+
+            if (pending.length === 0) {
+                container.innerHTML = summaryHtml + `
+                    <div class="text-center py-8 bg-emerald-50/50 rounded-xl border border-emerald-100">
+                        <p class="text-sm font-semibold text-emerald-700">Aman! Tidak ada stok/tagihan menggantung.</p>
+                        <p class="text-xs text-gray-500 mt-1">Semua titipan sudah direkonsiliasi.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = summaryHtml + `
+                <div class="space-y-3">
+                    ${warungList.map(w => `
+                        <div class="rounded-xl border border-amber-200 bg-amber-50/40 overflow-hidden">
+                            <div class="p-3 flex items-center justify-between gap-2 bg-white/70 border-b border-amber-100">
+                                <div class="min-w-0">
+                                    <p class="font-bold text-sm text-gray-900 truncate">${w.warung}</p>
+                                    <p class="text-[11px] text-gray-500">${w.items} titipan â€¢ ${w.pcs} pcs laku belum disetor</p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <p class="font-display font-extrabold text-rose-600">${formatRupiah(w.nominal)}</p>
+                                </div>
+                            </div>
+                            <div class="p-3 space-y-2">
+                                ${w.list.map(k => `
+                                    <div class="flex items-center justify-between gap-2 text-xs bg-white rounded-lg p-2 border border-gray-100">
+                                        <div class="min-w-0">
+                                            <p class="font-semibold text-gray-800 truncate">${k.produk_nama}</p>
+                                            <p class="text-[11px] text-gray-500">${formatTanggalIndo(k.tanggal)} â€¢ Titip ${k.titip}, Sisa ${k.sisa}, <span class="text-emerald-700 font-semibold">Laku ${k.laku}</span></p>
+                                        </div>
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <span class="font-bold text-amber-800">${formatRupiah(k.nominal)}</span>
+                                            <button onclick="openRekonModal('${k.id}')" class="px-2 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-md text-[10px] font-bold">Setor</button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <p class="text-[11px] text-gray-500 mt-3">* "Pcs belum disetor" dihitung dari barang laku (titip - sisa) pada titipan yang statusnya belum lunas.</p>
+            `;
+        }
+
+        function populateWarungPerf() {
+            // already rendered inside renderDashboard via dash-warung-perf; keep as no-op safe hook
+            return;
+        }
+
+        // ==========================================
+        // 12. REFRESH & INITIALIZATION
         // ==========================================
         function refreshAllViews() {
             populateKonsinyasiDropdowns();
@@ -1661,6 +2212,9 @@
             renderKonsinyasiList();
             renderDashboard();
             renderLaporan();
+            renderStokBarang();       // NEW: populate stock summary
+            renderProdukAnalisa();   // NEW: populate product analysis
+            populateWarungPerf();    // NEW: populate warung performance
         }
 
         window.onload = async function () {
