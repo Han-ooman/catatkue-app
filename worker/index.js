@@ -49,6 +49,7 @@ export default {
         supaUrl = `${BASE}/produk?order=created_at.desc`;
         res = await fetch(supaUrl, { headers: HEADERS });
         data = await res.json();
+        if (!res.ok) return errorResponse(data.message || "Transaksi ditolak", 400);
         return jsonResponse(data);
 
       } else if (path === '/produk' && method === 'POST') {
@@ -60,6 +61,7 @@ export default {
           body: JSON.stringify(body)
         });
         data = await res.json();
+        if (!res.ok) return errorResponse(data.message || "Transaksi ditolak", 400);
         return jsonResponse(data[0], res.ok ? 201 : 400);
 
       } else if (path.startsWith('/produk/') && method === 'PATCH') {
@@ -72,12 +74,14 @@ export default {
           body: JSON.stringify(body)
         });
         data = await res.json();
+        if (!res.ok) return errorResponse(data.message || "Transaksi ditolak", 400);
         return jsonResponse(data[0]);
 
       } else if (path.startsWith('/produk/') && method === 'DELETE') {
         const id = path.split('/')[2];
         supaUrl = `${BASE}/produk?id=eq.${id}`;
         res = await fetch(supaUrl, { method: 'DELETE', headers: HEADERS });
+        if (!res.ok) return errorResponse("Tidak dapat dihapus. Periksa stok dan transaksi terkait.", 400);
         return jsonResponse({ success: true });
 
       // ==========================================
@@ -87,6 +91,7 @@ export default {
         supaUrl = `${BASE}/modal?order=tanggal.desc`;
         res = await fetch(supaUrl, { headers: HEADERS });
         data = await res.json();
+        if (!res.ok) return errorResponse(data.message || "Transaksi ditolak", 400);
         return jsonResponse(data);
 
       } else if (path === '/modal' && method === 'POST') {
@@ -98,12 +103,14 @@ export default {
           body: JSON.stringify(body)
         });
         data = await res.json();
+        if (!res.ok) return errorResponse(data.message || "Transaksi ditolak", 400);
         return jsonResponse(data[0], res.ok ? 201 : 400);
 
       } else if (path.startsWith('/modal/') && method === 'DELETE') {
         const id = path.split('/')[2];
         supaUrl = `${BASE}/modal?id=eq.${id}`;
         res = await fetch(supaUrl, { method: 'DELETE', headers: HEADERS });
+        if (!res.ok) return errorResponse("Tidak dapat dihapus. Periksa stok dan transaksi terkait.", 400);
         return jsonResponse({ success: true });
 
       // ==========================================
@@ -113,6 +120,7 @@ export default {
         supaUrl = `${BASE}/konsinyasi?order=tanggal.desc`;
         res = await fetch(supaUrl, { headers: HEADERS });
         data = await res.json();
+        if (!res.ok) return errorResponse(data.message || "Transaksi ditolak", 400);
         return jsonResponse(data);
 
       } else if (path === '/konsinyasi' && method === 'POST') {
@@ -124,6 +132,7 @@ export default {
           body: JSON.stringify(body)
         });
         data = await res.json();
+        if (!res.ok) return errorResponse(data.message || "Transaksi ditolak", 400);
         return jsonResponse(data[0], res.ok ? 201 : 400);
 
       } else if (path.startsWith('/konsinyasi/') && method === 'PATCH') {
@@ -136,12 +145,14 @@ export default {
           body: JSON.stringify(body)
         });
         data = await res.json();
+        if (!res.ok) return errorResponse(data.message || "Transaksi ditolak", 400);
         return jsonResponse(data[0]);
 
       } else if (path.startsWith('/konsinyasi/') && method === 'DELETE') {
         const id = path.split('/')[2];
         supaUrl = `${BASE}/konsinyasi?id=eq.${id}`;
         res = await fetch(supaUrl, { method: 'DELETE', headers: HEADERS });
+        if (!res.ok) return errorResponse("Tidak dapat dihapus. Periksa stok dan transaksi terkait.", 400);
         return jsonResponse({ success: true });
 
       } else {

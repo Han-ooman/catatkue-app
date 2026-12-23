@@ -672,9 +672,19 @@
 
                         <form id="form-produk" onsubmit="handleSaveProduk(event)" class="space-y-4">
                             <input type="hidden" id="produk-id">
+<div class="artbox"><span id="sample"></span><div>
+<label for="art">Gambar produk</label>
+<select id="art" onchange="setArt(this.value)">
+<option value="">Otomatis dari nama</option><option value="sate">Sate pentol ayam</option>
+<option value="donat">Donat stroberi</option><option value="kukis">Kukis cokelat</option>
+</select>
+<label class="block mt-2">Foto sendiri (maks. 8 MB)
+<input id="picture" type="file" accept="image/png,image/jpeg,image/webp" class="block w-full text-xs"></label>
+<button type="button" onclick="setArt()" class="text-amber-800 mt-2">Reset gambar</button>
+</div></div>
                             <div>
                                 <label class="block text-xs font-semibold text-gray-700 mb-1 max-w-full-break">Nama Gorengan / Kue *</label>
-                                <input type="text" id="produk-nama" required placeholder="Contoh: Risoles Mayo / Bakwan Sayur" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none max-w-full-break">
+                                <input type="text" id="produk-nama" oninput="previewArt()" required placeholder="Contoh: Risoles Mayo / Bakwan Sayur" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none max-w-full-break">
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
@@ -786,6 +796,9 @@
         <!-- TAB 6: STOK & BARANG (ANALISA PERPRODUK) -->
         <!-- ========================================== -->
         <section id="tab-stok" class="tab-content hidden space-y-6">
+<div class="shelf"><h3>Stok siap titip</h3>
+<p class="text-xs text-gray-600 mb-3">Mulai pelacakan dengan pembelian pertama. Titipan baru mengurangi stok. Sisa kembali setelah setoran lunas.</p>
+<div id="shelfList"></div></div>
             <div class="bg-white rounded-2xl p-5 shadow-xs border border-amber-100">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -1153,11 +1166,11 @@
 
             try {
                 if (id) {
-                    await apiPatch(`/produk/${id}`, { nama, harga_modal: hargaModal, harga_jual: hargaJual });
+                    await apiPatch(`/produk/${id}`, { nama, gambar: photo || el("art").value || null, harga_modal: hargaModal, harga_jual: hargaJual });
                     showToast(`Produk "${nama}" diperbarui!`);
                 } else {
                     const newId = 'p_' + Date.now();
-                    await apiPost('/produk', { id: newId, nama, harga_modal: hargaModal, harga_jual: hargaJual });
+                    await apiPost('/produk', { id: newId, nama, gambar: photo || el("art").value || null, harga_modal: hargaModal, harga_jual: hargaJual });
                     showToast(`Produk "${nama}" ditambahkan!`);
                 }
                 resetProdukForm();
@@ -1172,6 +1185,7 @@
             if (!p) return;
             document.getElementById('produk-id').value = p.id;
             document.getElementById('produk-nama').value = p.nama;
+            setArt(p.gambar);
             document.getElementById('produk-modal').value = p.harga_modal;
             document.getElementById('produk-jual').value = p.harga_jual;
 
@@ -1187,6 +1201,7 @@
 
         function resetProdukForm() {
             document.getElementById('form-produk').reset();
+            setArt();
             document.getElementById('produk-id').value = '';
             document.getElementById('produk-form-title').innerHTML = `
                 <div class="p-2 bg-amber-100 text-amber-700 rounded-xl"><i data-lucide="cookie" class="w-5 h-5"></i></div>
@@ -1234,9 +1249,9 @@
                     <div class="bg-white rounded-2xl p-4 shadow-xs border border-amber-100 hover:border-amber-300 transition flex flex-col justify-between">
                         <div>
                             <div class="flex items-start justify-between gap-2">
-                                <h4 class="font-display font-bold text-base text-gray-900 max-w-full-break truncate">${p.nama}</h4>
+                                <h4 class="font-display font-bold text-base text-gray-900 break-words min-w-0">${p.nama}</h4>
                                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg ${laba >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600'}">
-                                    Laba +${formatRupiah(laba)}
+                                    Laba ${formatRupiah(laba)}
                                 </span>
                             </div>
                             <div class="mt-3 grid grid-cols-2 gap-2 text-xs bg-amber-50/60 p-2.5 rounded-xl">
@@ -1292,7 +1307,7 @@
         }
 
         async function deleteModal(id) {
-            openConfirm('Hapus Catatan Modal?', 'Data pengeluaran bahan baku ini akan dihapus.', async () => {
+            openConfirm('Hapus Catatan Modal?', 'Pengeluaran akan dihapus. Jika ini pembelian stok, jumlahnya juga dikurangi dari stok tersedia.', async () => {
                 try {
                     await apiDelete(`/modal/${id}`);
                     showToast('Catatan modal dihapus', 'info');
@@ -1354,7 +1369,7 @@
                 selectProduk.innerHTML = `<option value="">-- Tambah Produk Dulu di Tab Produk --</option>`;
             } else {
                 selectProduk.innerHTML = state.produk.map(p =>
-                    `<option value="${p.id}">${p.nama} (${formatRupiah(p.harga_jual)}/pcs)</option>`
+                    `<option value="${p.id}">${p.nama} (${formatRupiah(p.harga_jual)}/pcs)${p.stok == null ? '' : ' • Stok ' + p.stok}</option>`
                 ).join('');
             }
 
@@ -1399,6 +1414,9 @@
             if (!produk) {
                 showToast('Silakan tambahkan produk di Master Produk terlebih dahulu!', 'error');
                 return;
+            }
+            if (produk.stok != null && titip > produk.stok) {
+                return showToast('Stok tersedia hanya ' + produk.stok + ' pcs.', 'error');
             }
             if (sisa > titip) {
                 showToast('Jumlah sisa tidak boleh lebih besar dari jumlah titip!', 'error');
@@ -2261,6 +2279,7 @@
             populateKonsinyasiDropdowns();
             populateLaporanWarungFilter();
             renderProdukList();
+            renderShelf();
             renderModalList();
             renderKonsinyasiList();
             renderDashboard();
@@ -2277,9 +2296,156 @@
             document.getElementById('modal-tanggal').value = today;
 
             // Load data dari server
+            previewArt();
             await loadAllData();
             lucide.createIcons();
         };
     </script>
+<style>
+#produk-list>div,.shelf{box-shadow:0 7px 22px #78350f0a;border-radius:22px}
+.shelf{background:#fff;border:1px solid #f4dfc8;padding:18px}
+.shelf h3{font-size:18px;font-weight:800;color:#492715}
+.stockrow,.artbox{display:flex;align-items:center;gap:12px;padding:12px 0;font-size:13px}
+.stockrow{border-top:1px solid #f4e8dd;flex-wrap:wrap}
+.stockrow strong,.artbox>div{flex:1;min-width:90px;overflow-wrap:anywhere}
+.stockrow small{display:block;color:#087460;font-size:12px}
+.stockrow small.empty{color:#be3919}
+.buy{background:#116354;color:white;font-weight:700;border-radius:13px;padding:11px 14px;font-size:13px}
+.buy:hover{background:#084e43}
+.buy:disabled{opacity:.5}
+.tile{display:grid;place-items:center;background:linear-gradient(125deg,#ffefc5,#ffd8b5);border-radius:16px;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile canvas{width:85%;height:85%;image-rendering:pixelated}
+#produk-list .tile{height:118px;margin-bottom:14px;background:radial-gradient(#fff9 1px,transparent 1px) 0 0/13px 13px,linear-gradient(135deg,#fff0ca,#ffcfac)}
+#produk-list .tile canvas{width:108px;height:108px}
+.stockrow .tile,.artbox .tile{width:62px;height:62px}
+#purchase{margin:auto;border-radius:24px;padding:24px;width:min(92vw,390px);color:#472911}
+#purchase::backdrop{background:#20160988;backdrop-filter:blur(4px)}
+#purchase label{display:block;font-size:13px;margin:14px 0}
+#purchase input,.artbox select{width:100%;border:1px solid #dacaba;border-radius:12px;padding:10px;background:white}
+</style>
+<dialog id="purchase" aria-labelledby="buyName">
+<form id="buyForm">
+<button type="button" style="float:right;padding:0 10px" onclick="this.closest('dialog').close()" aria-label="Tutup">✕</button>
+<b style="color:#116354;font-size:12px">STOK MASUK</b>
+<h3 id="buyName" class="font-bold text-xl break-words"></h3>
+<label>Tanggal beli<input required type="date" id="buyDate"></label>
+<label>Jumlah beli (pcs)<input required type="number" inputmode="numeric" min="1" max="2147483647" id="qty"></label>
+<label>Harga beli per pcs (Rp)<input required type="number" inputmode="numeric" min="1" max="2147483647" id="cost"></label>
+<p id="subtotal" class="rounded-xl bg-amber-50 p-3 font-bold"></p>
+<p class="text-xs my-3">Otomatis masuk ke pengeluaran. Harga modal di master produk tetap.</p>
+<p id="buyError" role="alert" class="text-red-700 text-sm"></p>
+<button class="buy w-full">Simpan pembelian</button>
+</form></dialog>
+<script>
+const el=id=>document.getElementById(id);
+let photo='', product;
+function tile(kind,name){
+ const box=document.createElement('span');
+ box.className='tile';
+ if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(kind)){
+   const img=new Image(); img.src=kind; img.alt='Foto produk'; box.append(img);return box;
+ }
+ const c=document.createElement('canvas'); c.width=c.height=32; box.append(c);
+ const ctx=c.getContext('2d');
+ const rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)};
+ const brown='#642e20';
+ function disc(x,y,r,color){
+   for(let i=-r;i<=r;i++){
+     const w=Math.round(Math.sqrt((r+.35)**2-i*i));
+     rect(x-w,y+i,w*2+1,1,color);
+   }
+ }
+ rect(6,28,20,2,'#e9ac79');
+ if(kind==='sate'||(!kind&&/sate|pentol/i.test(name))){
+   for(let i=3;i<28;i++){rect(i,30-i,2,3,brown);rect(i,30-i,1,2,'#f6b957')}
+   for(const x of [23,16,9]){
+     const y=30-x;
+     disc(x,y,5,brown);disc(x,y,4,'#c0551c');disc(x-1,y-1,3,'#f79b35');
+     rect(x-3,y-2,3,1,'#ffe59e');rect(x+1,y,3,1,brown);rect(x,y+1,2,1,brown);
+     rect(x-3,y+2,2,1,'#9e3512');
+   }
+ }else{
+   const ring=kind==='donat'||(!kind&&/donat/i.test(name));
+   disc(16,16,12,brown);disc(16,16,11,'#dc8035');disc(16,14,10,ring?'#f7859d':'#ffc362');
+   for(const [x,y] of [[9,12],[13,7],[20,9],[22,16],[16,21],[10,18],[17,12]]){
+     rect(x,y,2,2,ring?'#fff6ca':brown);rect(x-1,y,1,1,ring?'#40aeab':'#ac5725')
+   }
+   if(ring){disc(16,14,4,brown);disc(16,15,3,'#ffddaf')}
+ }
+ return box;
+}
+function previewArt(){
+ el('sample').replaceChildren(tile(photo||el('art').value,el('produk-nama').value));
+}
+function setArt(value=''){
+ photo=value?.startsWith('data:')?value:'';
+ el('art').value=photo?'':value||'';
+ el('picture').value='';
+ previewArt();
+}
+el('picture').onchange=async e=>{
+ const file=e.target.files[0]; if(!file)return;
+ const btn=el('btn-submit-produk');btn.disabled=true;
+ try{
+   if(file.size>8*1024*1024)throw Error();
+   const bitmap=await createImageBitmap(file);
+   const c=document.createElement('canvas');c.width=c.height=320;
+   const size=Math.min(bitmap.width,bitmap.height);
+   c.getContext('2d').drawImage(bitmap,(bitmap.width-size)/2,(bitmap.height-size)/2,size,size,0,0,320,320);
+   bitmap.close();
+   const data=c.toDataURL('image/jpeg',.76);
+   if(data.length>150000)throw Error();
+   if(el('picture').files[0]===file)setArt(data);
+ }catch{showToast('Pilih foto JPG, PNG atau WebP maksimal 8 MB.','error')}
+ finally{btn.disabled=false}
+};
+function renderShelf(){
+ const list=el('shelfList');list.replaceChildren();
+ if(!state.produk.length)list.textContent='Tambahkan produk dulu lewat Kelola Produk.';
+ state.produk.forEach((p,i)=>{
+   const row=document.createElement('div');row.className='stockrow';
+   const title=document.createElement('strong');title.textContent=p.nama;
+   const badge=document.createElement('small');
+   badge.textContent=p.stok==null?'Belum dilacak':p.stok?p.stok+' pcs siap titip':'Stok habis';
+   if(!p.stok)badge.className='empty';
+   title.append(badge);
+   const button=document.createElement('button');button.className='buy';button.textContent='+ Stok';
+   button.onclick=()=>openBuy(p);
+   row.append(tile(p.gambar,p.nama),title,button);list.append(row);
+   const card=el('produk-list').children[i];
+   card.firstElementChild.prepend(tile(p.gambar,p.nama));
+   const action=row.cloneNode(true);action.firstChild.remove();action.querySelector('strong').firstChild.remove();
+   action.lastChild.onclick=button.onclick;card.lastElementChild.before(action);
+ });
+}
+function openBuy(p){
+ product=p;el('buyName').textContent=p.nama;
+ el('buyDate').value=getTodayStr(0);el('qty').value=1;el('cost').value=p.harga_modal||'';
+ el('buyError').textContent='';el('buyForm').oninput();el('purchase').showModal();
+}
+el('buyForm').oninput=()=>{
+ const n=Number(el('qty').value);
+ el('subtotal').textContent=formatRupiah(n*el('cost').value)+' • Stok akhir '+((product.stok||0)+n)+' pcs';
+};
+el('buyForm').onsubmit=async e=>{
+ e.preventDefault();
+ const jumlah=Number(el('qty').value), nominal=jumlah*el('cost').value;
+ const btn=e.currentTarget.querySelector('.buy');
+ if(btn.disabled)return;
+ if(nominal>2147483647||jumlah+(product.stok||0)>2147483647){
+   el('buyError').textContent='Jumlah atau total terlalu besar.';return;
+ }
+ btn.disabled=true;
+ try{
+   await apiPost('/modal',{id:'m_'+crypto.randomUUID(),barang_id:product.id,jumlah,nominal,
+     nama:product.nama,kategori:'Stok barang',tanggal:el('buyDate').value,
+     catatan:jumlah+' pcs × '+formatRupiah(Number(el('cost').value))});
+   el('purchase').close();await loadAllData();
+ }catch{el('buyError').textContent='Pembelian gagal. Periksa koneksi dan migrasi stok.'}
+ finally{btn.disabled=false}
+};
+</script>
+
 </body>
 </html>
